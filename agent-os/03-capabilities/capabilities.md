@@ -1,48 +1,37 @@
 # Capabilities
 
-_Last updated: YYYY-MM-DD_
+_Last updated: 2026-07-13_
 
-<!--
-Format:  - `<name>` — <one-line description> · <scope> · <trust> · <link>
-Scope: read-only | mutating | destructive
-Trust: auto | asks-first | explicit-only
--->
+Scope: read-only | mutating | destructive · Trust: auto | asks-first | explicit-only
 
 ## Built-in
 
-<!--
-- `Read`, `Edit`, `Write`, `Bash` — file & shell access · mutating · auto
-- `git` (via Bash) — version control · mutating · asks-first for push/force/reset
--->
+- `Read`, `Glob`, `Grep` — file & code search · read-only · auto
+- `Edit`, `Write` — file edits · mutating · auto (local, reversible)
+- `Bash` — shell · mutating · auto for reads/tests; asks-first for `push`/`--force`/`reset --hard`/`rm -rf`
+- `Agent` / `Workflow` — subagent orchestration · auto (opt-in for large fan-out)
 
 ## MCP servers
 
-<!--
-- `github` — PRs, reviews, CI, issues · mutating · asks-first for write ops
-- `sentry` — issue search, attachments · read-only · auto
-- `slack`, `atlassian`, `supabase`, `vercel` — see settings.json
--->
+- `github` — PRs, reviews, CI, issues (scope: `grvermeulen/chiefofstaff`) · mutating · asks-first for write ops; never open PR unless asked
+- `atlassian` — Jira issues, Confluence pages, Teamwork Graph · mutating · read auto, asks-first for create/edit/transition
+- `microsoft` (Outlook/SharePoint) — mail, calendar, files · destructive-capable · read auto; **asks-first for send/draft/delete/event and any SharePoint mutation**
+- `supabase` — DB, migrations, edge functions · destructive-capable · read auto; **explicit-only for `apply_migration`/`execute_sql` writes**
+- `vercel` — deploys, logs, projects · mutating · asks-first for deploy
 
 ## Slash commands
 
-<!--
-- `/loop-on-ci` — watch CI, fix failures, address review threads
-- `/vercel-setup` — Vercel project bootstrap (one-time)
-- `/agent-os-bootstrap` — fill in this Agent OS structure
-- `/agent-os-retro` — feed lessons back into the layers
--->
+- `/loop-on-ci` — watch CI, fix failures, address + resolve review threads
+- `/vercel-setup` — one-time Vercel bootstrap
+- `/agent-os-bootstrap`, `/agent-os-retro` — Agent OS maintenance
 
 ## Skills
 
-<!--
-- `verification-loop` — pre-PR validation
-- `deslop` — strip narration / dead defensive code
-- `search-first` — search before writing new utilities
-- `code-review`, `security-review`
--->
+- `verification-loop` — pre-PR validation (mandatory before "done")
+- `search-first` — reuse before writing new utilities
+- `deslop` — strip narration / dead defensive code post-implementation
+- `code-review`, `security-review` — diff review
 
 ## External APIs / services
 
-<!--
-- (list any project-specific APIs the agent has credentials for)
--->
+- None with standalone credentials yet; all external access is via the MCP servers above.

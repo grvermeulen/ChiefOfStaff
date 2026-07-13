@@ -1,25 +1,21 @@
-# Workflows — Index
+# Workflow
 
-_Last updated: YYYY-MM-DD_
+_Last updated: 2026-07-13_
 
-<!--
-List all named workflows the agent runs in this project.
-Don't duplicate template-level ones — link to them.
-Format per entry:
+## Template-level (linked, not duplicated)
 
-  ### <workflow-name>
-  - Trigger: <when this fires>
-  - Steps: <bullet list or link to .md>
-  - Approval gate: <link to 06-human-in-the-loop/...>
--->
-
-## Template-provided
-
-- `verification-loop` — see `.cursor/skills/verification-loop/`
-- `deslop` — see `.cursor/skills/deslop/`
-- `search-first` — see `.cursor/skills/search-first/`
-- `loop-on-ci` — see `.claude/commands/loop-on-ci.md`
+- **Verification loop** — `.cursor/rules/verification-loop.mdc`: build → typecheck → lint → tests → security scan → diff review → resolve PR threads. Run before opening/updating any PR.
+- **De-slop** — `.cursor/rules/deslop.mdc`: post-implementation cleanup pass.
+- **Search-first** — `.cursor/rules/search-first.mdc`: search `src/lib/` + npm before writing new helpers.
+- **Loop-on-CI** — `/loop-on-ci`: drive CI green + resolve CodeRabbit threads.
 
 ## Project-specific
 
-<!-- Add named workflows that only apply to this project. -->
+### App skeleton bring-up (current)
+
+- **Trigger:** first feature work, before any `src/` code lands.
+- **Steps:** add `package.json` + scripts the hooks/CI expect (`lint`, `format`, `format:fix`, `build`, `check:merge-conflicts`, `docs:check`) → `tsconfig.json` → Vitest → Tailwind → Prisma → `npm run prepare` (wire Husky) → first green build + test.
+- **Gate:** verification loop must pass before commit; confirm before push (see `06-human-in-the-loop/`).
+- **Retro hook:** run `/agent-os-retro` after skeleton lands.
+
+_(Add named workflows — daily-brief generation, email-triage, release checklist — as they're defined.)_
